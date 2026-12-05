@@ -1,3 +1,1 @@
-script-run-level-5.txt      shellcheck-clean.txt
-script-run-no-argument.txt
 exit code: 0
