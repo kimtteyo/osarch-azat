@@ -1,6 +1,6 @@
 # Lab 8 — Bandit 0–12, and your first bash script
 
-Pair: none (worked alone)      Driver first half: Zhansaya Azat
+Pair: none (worked alone)      Driver first half: n/a
 Machine: Ubuntu VM in VMware, reached by ssh from Windows PowerShell
 Date: 2026-12-05
 
@@ -49,6 +49,6 @@ Levels 0–12 solved. scripts/bandit.sh takes the level from $1, refuses a missi
 
 ## Evidence
 
-- [script-run-no-argument.txt](script-run-no-argument.txt): the refusal on stderr plus exit code 1.
-- [script-run-level-5.txt](script-run-level-5.txt): a real session started by the script (whoami, pwd, ls -la, exit); no password appears in it.
-- [shellcheck-clean.txt](shellcheck-clean.txt): only "exit code: 0", so ShellCheck found nothing.
+- [script-run-no-argument.txt](evidence/script-run-no-argument.txt): the refusal on stderr plus exit code 1.
+- [script-run-level-5.txt](evidence/script-run-level-5.txt): a real session started by the script (whoami, pwd, ls -la, exit); no password appears in it.
+- [shellcheck-clean.txt](evidence/shellcheck-clean.txt): only "exit code: 0", so ShellCheck found nothing.
