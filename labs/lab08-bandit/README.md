@@ -49,7 +49,6 @@ Levels 0–12 solved. scripts/bandit.sh takes the level from $1, refuses a missi
 
 ## Evidence
 
-- [evidence/](evidence/)
-- [script-run-no-argument.txt](script-run-no-argument.txt)(: the refusal on stderr plus exit code 1.
+- [script-run-no-argument.txt](script-run-no-argument.txt): the refusal on stderr plus exit code 1.
 - [script-run-level-5.txt](script-run-level-5.txt): a real session started by the script (whoami, pwd, ls -la, exit); no password appears in it.
 - [shellcheck-clean.txt](shellcheck-clean.txt): only "exit code: 0", so ShellCheck found nothing.
