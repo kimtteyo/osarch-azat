@@ -1,5 +1,3 @@
-script-run-level-5.txt      shellcheck-clean.txt
-script-run-no-argument.txt
 Script started on 2026-12-05 15:47:51+00:00 [COMMAND="./scripts/bandit.sh 5" TERM="xterm-256color" TTY="/dev/pts/5" COLUMNS="68" LINES="18"]
                          _                     _ _ _
                         | |__   __ _ _ __   __| (_) |_
