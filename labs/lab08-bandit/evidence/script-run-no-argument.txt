@@ -1,0 +1,4 @@
+script-run-level-5.txt      shellcheck-clean.txt
+script-run-no-argument.txt
+usage: ./scripts/bandit.sh <level>
+exit code: 1
