@@ -1,0 +1,256 @@
+=== Q3 and Q4: dir === 
+Displays a list of files and subdirectories in a directory.
+
+DIR [drive:][path][filename] [/A[[:]attributes]] [/B] [/C] [/D] [/L] [/N]
+  [/O[[:]sortorder]] [/P] [/Q] [/R] [/S] [/T[[:]timefield]] [/W] [/X] [/4]
+
+  [drive:][path][filename]
+              Specifies drive, directory, and/or files to list.
+
+  /A          Displays files with specified attributes.
+  attributes   D  Directories                R  Read-only files
+               H  Hidden files               A  Files ready for archiving
+               S  System files               I  Not content indexed files
+               L  Reparse Points             O  Offline files
+               -  Prefix meaning not
+  /B          Uses bare format (no heading information or summary).
+  /C          Display the thousand separator in file sizes.  This is the
+              default.  Use /-C to disable display of separator.
+  /D          Same as wide but files are list sorted by column.
+  /L          Uses lowercase.
+  /N          New long list format where filenames are on the far right.
+  /O          List by files in sorted order.
+  sortorder    N  By name (alphabetic)       S  By size (smallest first)
+               E  By extension (alphabetic)  D  By date/time (oldest first)
+               G  Group directories first    -  Prefix to reverse order
+  /P          Pauses after each screenful of information.
+  /Q          Display the owner of the file.
+  /R          Display alternate data streams of the file.
+  /S          Displays files in specified directory and all subdirectories.
+  /T          Controls which time field displayed or used for sorting
+  timefield   C  Creation
+              A  Last Access
+              W  Last Written
+  /W          Uses wide list format.
+  /X          This displays the short names generated for non-8dot3 file
+              names.  The format is that of /N with the short name inserted
+              before the long name. If no short name is present, blanks are
+              displayed in its place.
+  /4          Displays four-digit years
+
+Switches may be preset in the DIRCMD environment variable.  Override
+preset switches by prefixing any switch with - (hyphen)--for example, /-W.
+=== Q6: help (list of commands) === 
+For more information on a specific command, type HELP command-name
+ASSOC          Displays or modifies file extension associations.
+ATTRIB         Displays or changes file attributes.
+BREAK          Sets or clears extended CTRL+C checking.
+BCDEDIT        Sets properties in boot database to control boot loading.
+CACLS          Displays or modifies access control lists (ACLs) of files.
+CALL           Calls one batch program from another.
+CD             Displays the name of or changes the current directory.
+CHCP           Displays or sets the active code page number.
+CHDIR          Displays the name of or changes the current directory.
+CHKDSK         Checks a disk and displays a status report.
+CHKNTFS        Displays or modifies the checking of disk at boot time.
+CLS            Clears the screen.
+CMD            Starts a new instance of the Windows command interpreter.
+COLOR          Sets the default console foreground and background colors.
+COMP           Compares the contents of two files or sets of files.
+COMPACT        Displays or alters the compression of files on NTFS partitions.
+CONVERT        Converts FAT volumes to NTFS.  You cannot convert the
+               current drive.
+COPY           Copies one or more files to another location.
+DATE           Displays or sets the date.
+DEL            Deletes one or more files.
+DIR            Displays a list of files and subdirectories in a directory.
+DISKPART       Displays or configures Disk Partition properties.
+DOSKEY         Edits command lines, recalls Windows commands, and 
+               creates macros.
+DRIVERQUERY    Displays current device driver status and properties.
+ECHO           Displays messages, or turns command echoing on or off.
+ENDLOCAL       Ends localization of environment changes in a batch file.
+ERASE          Deletes one or more files.
+EXIT           Quits the CMD.EXE program (command interpreter).
+FC             Compares two files or sets of files, and displays the 
+               differences between them.
+FIND           Searches for a text string in a file or files.
+FINDSTR        Searches for strings in files.
+FOR            Runs a specified command for each file in a set of files.
+FORMAT         Formats a disk for use with Windows.
+FSUTIL         Displays or configures the file system properties.
+FTYPE          Displays or modifies file types used in file extension 
+               associations.
+GOTO           Directs the Windows command interpreter to a labeled line in 
+               a batch program.
+GPRESULT       Displays Group Policy information for machine or user.
+HELP           Provides Help information for Windows commands.
+ICACLS         Display, modify, backup, or restore ACLs for files and 
+               directories.
+IF             Performs conditional processing in batch programs.
+LABEL          Creates, changes, or deletes the volume label of a disk.
+MD             Creates a directory.
+MKDIR          Creates a directory.
+MKLINK         Creates Symbolic Links and Hard Links
+MODE           Configures a system device.
+MORE           Displays output one screen at a time.
+MOVE           Moves one or more files from one directory to another 
+               directory.
+OPENFILES      Displays files opened by remote users for a file share.
+PATH           Displays or sets a search path for executable files.
+PAUSE          Suspends processing of a batch file and displays a message.
+POPD           Restores the previous value of the current directory saved by 
+               PUSHD.
+PRINT          Prints a text file.
+PROMPT         Changes the Windows command prompt.
+PUSHD          Saves the current directory then changes it.
+RD             Removes a directory.
+RECOVER        Recovers readable information from a bad or defective disk.
+REM            Records comments (remarks) in batch files or CONFIG.SYS.
+REN            Renames a file or files.
+RENAME         Renames a file or files.
+REPLACE        Replaces files.
+RMDIR          Removes a directory.
+ROBOCOPY       Advanced utility to copy files and directory trees
+SET            Displays, sets, or removes Windows environment variables.
+SETLOCAL       Begins localization of environment changes in a batch file.
+SC             Displays or configures services (background processes).
+SCHTASKS       Schedules commands and programs to run on a computer.
+SHIFT          Shifts the position of replaceable parameters in batch files.
+SHUTDOWN       Allows proper local or remote shutdown of machine.
+SORT           Sorts input.
+START          Starts a separate window to run a specified program or command.
+SUBST          Associates a path with a drive letter.
+SYSTEMINFO     Displays machine specific properties and configuration.
+TASKLIST       Displays all currently running tasks including services.
+TASKKILL       Kill or stop a running process or application.
+TIME           Displays or sets the system time.
+TITLE          Sets the window title for a CMD.EXE session.
+TREE           Graphically displays the directory structure of a drive or 
+               path.
+TYPE           Displays the contents of a text file.
+VER            Displays the Windows version.
+VERIFY         Tells Windows whether to verify that your files are written
+               correctly to a disk.
+VOL            Displays a disk volume label and serial number.
+XCOPY          Copies files and directory trees.
+WMIC           Displays WMI information inside interactive command shell.
+
+For more information on tools see the command-line reference in the online help.
+=== Q6: more === 
+Displays output one screen at a time.
+
+MORE [/E [/C] [/P] [/S] [/Tn] [+n]] < [drive:][path]filename
+command-name | MORE [/E [/C] [/P] [/S] [/Tn] [+n]]
+MORE /E [/C] [/P] [/S] [/Tn] [+n] [files]
+
+    [drive:][path]filename  Specifies a file to display one
+                            screen at a time.
+
+    command-name            Specifies a command whose output
+                            will be displayed.
+
+    /E      Enable extended features
+    /C      Clear screen before displaying page
+    /P      Expand FormFeed characters
+    /S      Squeeze multiple blank lines into a single line
+    /Tn     Expand tabs to n spaces (default 8)
+
+            Switches can be present in the MORE environment
+            variable.
+
+    +n      Start displaying the first file at line n
+
+    files   List of files to be displayed. Files in the list
+            are separated by blanks.
+
+    If extended features are enabled, the following commands
+    are accepted at the -- More -- prompt:
+
+    P n     Display next n lines
+    S n     Skip next n lines
+    F       Display next file
+    Q       Quit
+    =       Show line number
+    ?       Show help line
+    <space> Display next page
+    <ret>   Display next line
+=== Q6: type === 
+Displays the contents of a text file or files.
+
+TYPE [drive:][path]filename
+=== Q6: findstr === 
+Searches for strings in files.
+
+FINDSTR [/B] [/E] [/L] [/R] [/S] [/I] [/X] [/V] [/N] [/M] [/O] [/P] [/F:file]
+        [/C:string] [/G:file] [/D:dir list] [/A:color attributes] [/OFF[LINE]]
+        strings [[drive:][path]filename[ ...]]
+
+  /B         Matches pattern if at the beginning of a line.
+  /E         Matches pattern if at the end of a line.
+  /L         Uses search strings literally.
+  /R         Uses search strings as regular expressions.
+  /S         Searches for matching files in the current directory and all
+             subdirectories.
+  /I         Specifies that the search is not to be case-sensitive.
+  /X         Prints lines that match exactly.
+  /V         Prints only lines that do not contain a match.
+  /N         Prints the line number before each line that matches.
+  /M         Prints only the filename if a file contains a match.
+  /O         Prints character offset before each matching line.
+  /P         Skip files with non-printable characters.
+  /OFF[LINE] Do not skip files with offline attribute set.
+  /A:attr    Specifies color attribute with two hex digits. See "color /?"
+  /F:file    Reads file list from the specified file(/ stands for console).
+  /C:string  Uses specified string as a literal search string.
+  /G:file    Gets search strings from the specified file(/ stands for console).
+  /D:dir     Search a semicolon delimited list of directories
+  /Q:qflags  Quiet mode flags:
+             u           Suppress warning about unsupported Unicode formats
+  strings    Text to be searched for.
+  [drive:][path]filename
+             Specifies a file or files to search.
+
+Use spaces to separate multiple search strings unless the argument is prefixed
+with /C.  For example, 'FINDSTR "hello there" x.y' searches for "hello" or
+"there" in file x.y.  'FINDSTR /C:"hello there" x.y' searches for
+"hello there" in file x.y.
+
+Regular expression quick reference:
+  .        Wildcard: any character
+  *        Repeat: zero or more occurrences of previous character or class
+  ^        Line position: beginning of line
+  $        Line position: end of line
+  [class]  Character class: any one character in set
+  [^class] Inverse class: any one character not in set
+  [x-y]    Range: any characters within the specified range
+  \x       Escape: literal use of metacharacter x
+  \<xyz    Word position: beginning of word
+  xyz\>    Word position: end of word
+
+For full information on FINDSTR regular expressions refer to the online Command
+Reference.
+=== Q3: tree === 
+Graphically displays the folder structure of a drive or path.
+
+TREE [drive:][path] [/F] [/A]
+
+   /F   Display the names of the files in each folder.
+   /A   Use ASCII instead of extended characters.
+
+=== Q6: find === 
+Searches for a text string in a file or files.
+
+FIND [/V] [/C] [/N] [/I] [/OFF[LINE]] "string" [[drive:][path]filename[ ...]]
+
+  /V         Displays all lines NOT containing the specified string.
+  /C         Displays only the count of lines containing the string.
+  /N         Displays line numbers with the displayed lines.
+  /I         Ignores the case of characters when searching for the string.
+  /OFF[LINE] Do not skip files with offline attribute set.
+  "string"   Specifies the text string to find.
+  [drive:][path]filename
+             Specifies a file or files to search.
+
+If a path is not specified, FIND searches the text typed at the prompt
+or piped from another command.
