@@ -1,4 +1,4 @@
-# Ticket 3 — Network fault diagnosis
+# Ticket 3 — The intern cannot see the shared folder
  
 **Author:** Azat Zhansaya
  
@@ -12,25 +12,25 @@
 > computers have the problem. It was working on Friday. Please fix
 > today, we have reporting.
  
-Task from the brief: find and fix a network fault on one Linux and one Windows virtual machine using the command line only (bash on Linux, CMD on Windows), and deliver a four-column transcript (command, expected, got, concluded) for each, with dead ends included.
+Task from the brief: find and fix a network fault on one Linux and one Windows virtual machine using the command line only (bash on Linux, CMD on Windows), and deliver a four-column transcript (command, expected, got, concluded) for each machine, with dead ends included.
  
 ## 2. What was actually needed
  
 ### Note on the test environment
  
-Both virtual machines I used were healthy: they had no network fault when I started. In this course we break and fix our own machines, so **I introduced one fault on each machine myself**, after taking a VMware snapshot named `healthy` of each. I then diagnosed the faults layer by layer, as if I did not know the cause.
+Both virtual machines I used were healthy at the start: no network fault was handed to me. On this course students break and fix their own machines, so **I introduced one fault on each machine myself**, after taking a VMware snapshot named `healthy` of each, and then diagnosed it layer by layer as if I did not know the cause. This means I knew what I had broken; the transcripts record what I actually typed and what the machines actually returned, not a shortcut to the answer.
  
 - **Linux (Ubuntu, `lab01`):** I replaced the DHCP netplan configuration with a static address and **no default route** (no gateway).
 - **Windows:** I set a **non-existent DNS server** (`192.168.100.250`) on adapter `Ethernet0`.
  
-The first rows of each transcript (before the fault) are a baseline of the healthy machine and are marked "before the fault". The Linux VM was accessed from the host over SSH; every command still ran in bash on the VM. The Windows commands were typed in CMD (run as administrator) inside the VM.
+The first rows of each transcript are a baseline of the healthy machine and are marked "before the fault". The Linux VM was accessed from the host over SSH; every command still ran in bash on the VM. The Windows commands were typed in CMD (run as administrator) inside the VM.
  
 ### Where the request is inaccurate
  
-- **The subject and the body describe different problems.** The subject says "internet not working", but the body says the intern "cannot open the shared folder". A shared folder lives on a machine inside the office network and does not need the internet. These are two separate symptoms, so I test the local network and the internet separately.
+- **The subject and the body describe different problems.** The subject says "internet not working", but the body says the intern "cannot open the shared folder". A shared folder lives on a machine inside the office network and does not need the internet, but it does need the machine to find the server by name. So these are separate symptoms and I test the local network, the internet by IP address, and name resolution separately.
 - **"Everything is fine on my machine"** tells me the file server and the office network work. The fault is on the new machines, not on the server.
-- **"Both new computers have the problem"** suggests a common cause, but the machines run different operating systems, so the faults may differ. I did not assume one fix works for both.
-- **"It was working on Friday"** means something changed since then, so I looked at configuration files and the state of the machine for recent changes.
+- **"Both new computers have the problem"** suggests one shared cause, but the machines run different operating systems, so the faults may differ. I did not assume one fix works for both.
+- **"It was working on Friday"** means something changed since then: a setting, not hardware. So I looked at configuration and at where it is stored.
  
 ### What the request left out
  
@@ -51,11 +51,11 @@ The first rows of each transcript (before the fault) are a baseline of the healt
 - The fault is in the network settings of the two new machines, not in the office network.
 - Each machine has its own independent fault, so I diagnosed them separately.
 - "Fix today" means the fix must **survive a reboot**, not only work until the next restart.
-- No shared folder was available in my lab network, so I could only test connectivity and name resolution (see section 5).
+- There was no shared folder in my lab network, so I used connectivity by IP address and name resolution (`google.com`) as stand-ins for "the network works" and "names resolve". The shared folder itself was not tested (see section 5).
  
 ## 3. What I did
  
-Method: go **bottom-up through the layers** — interface and address, then routes, then the gateway, then the internet by IP address, then DNS — and write a row in the transcript after every command. Full tables are in `transcript-linux.md` and `transcript-windows.md`.
+Method: go **bottom-up through the layers**: interface and address, then routes, then the gateway, then the internet by IP address, then DNS. After every command I wrote a row in the transcript with what I expected, what I got and what I concluded. Full tables: [transcript-linux.md](transcript-linux.md) and [transcript-windows.md](transcript-windows.md).
  
 ### 3.1 Linux (bash)
  
@@ -65,7 +65,7 @@ Method: go **bottom-up through the layers** — interface and address, then rout
  
 ```bash
 sudo cp /etc/netplan/00-installer-config.yaml ~/netplan-backup.yaml
-sudo tee /etc/netplan/00-installer-config.yaml > /dev/null << 'EOF'
+sudo tee /etc/netplan/00-installer-config.yaml > /dev/null << 'EOT'
 network:
   ethernets:
     ens33:
@@ -80,17 +80,17 @@ network:
         macaddress: 00:0c:29:e4:0a:4c
       set-name: ens33
   version: 2
-EOF
+EOT
 sudo netplan apply
 ```
  
-My first attempt at editing the file in `nano` over SSH failed with `Invalid YAML: inconsistent indentation` (line 21, `match:`). `netplan apply` refused the file, so the network stayed up. Writing the whole file with `tee` fixed it.
+My first attempt, editing the file in `nano` over SSH, failed with `Invalid YAML: inconsistent indentation` (line 21, `match:`). Netplan refused the file, so the network stayed up. Writing the whole file with `tee` fixed it.
  
-**Diagnosis** (commands and results are in the transcript):
+**Diagnosis** (rows 6-16 of the transcript):
  
 ```bash
-ip addr          # address now static (no "dynamic"), interface still UP
-ip route         # only 192.168.100.0/24 — the default route is gone
+ip addr                   # address now static (no "dynamic"), interface still UP
+ip route                  # only 192.168.100.0/24: the default route is gone
 ping -c 3 192.168.100.2   # Destination Host Unreachable
 ping -c 3 8.8.8.8         # Network is unreachable
 ping -c 3 google.com      # Temporary failure in name resolution
@@ -99,9 +99,9 @@ cat /etc/resolv.conf      # 127.0.0.53 (systemd-resolved stub, normal)
 resolvectl status         # DNS server 8.8.8.8 configured correctly
 ```
  
-Reading: `Network is unreachable` on `8.8.8.8` means the kernel has no route, which matches the missing default route. The DNS error on `google.com` is a consequence, not the cause.
+Reading: `Network is unreachable` on `8.8.8.8` means the kernel has no route, which matches the missing default route. The DNS error on `google.com` is a consequence of that, not the cause.
  
-**Temporary fix, and a dead end:**
+**Temporary fix and a dead end:**
  
 ```bash
 sudo ip route add default via 192.168.100.2
@@ -111,23 +111,29 @@ ping -c 3 8.8.8.8
 I expected this to restore connectivity. It did not: the error changed from `Network is unreachable` to `Destination Host Unreachable`. The route now existed, but the gateway `192.168.100.2` did not answer ARP at all. That was a **second problem**, outside the VM. I checked on the host:
  
 - VMware **NAT Service** in `services.msc`: status Running.
-- Virtual Network Editor, VMnet8, NAT Settings: Gateway IP `192.168.100.2` — correct, so "wrong gateway" was ruled out.
-- VM settings, Network Adapter: type NAT — correct.
-- **What I did to bring the gateway back:** `[FILL IN: e.g. restarted VMware NAT Service / reconnected the adapter — write exactly what you did, or "I do not remember exactly"]`
+- Virtual Network Editor, VMnet8, NAT Settings: Gateway IP `192.168.100.2`, correct, so "wrong gateway" was ruled out.
+- VM settings, Network Adapter: type NAT, correct.
  
-After that the gateway answered (`3/3`, 0.4–0.9 ms, `192.168.100.2 lladdr 00:50:56:f4:6b:63 REACHABLE`). I conclude the unreachable gateway was a transient failure of the VMware NAT on the host, not a configuration fault inside the VM; I could not determine its exact trigger.
+After these checks the gateway answered (3/3, 0.434-0.878 ms, `192.168.100.2 lladdr 00:50:56:f4:6b:63 REACHABLE`). I did not note which of the checks cleared it, so I cannot name the exact trigger. My conclusion is that the unreachable gateway was a transient failure of the VMware NAT on the host, not a configuration fault inside the VM.
  
-**Permanent fix.** The final state of `/etc/netplan/00-installer-config.yaml` is the original (`dhcp4: true`, `dhcp6: true`), restored from the backup. `ip route` shows `default via 192.168.100.2 proto dhcp` (learned from DHCP, not my manual `ip route add`), and `ip addr` shows the address as `dynamic` again. Because this lives in the netplan file and not in kernel memory, it survives a reboot.
+**Permanent state.** When I checked afterwards, the route was `default via 192.168.100.2 proto dhcp` (learned from DHCP, not my manual `ip route add`), the address was `dynamic` again, and `/etc/netplan/00-installer-config.yaml` was identical to the original (`dhcp4: true`, `dhcp6: true`). Because the configuration lives in the netplan file and not in kernel memory, it survives a reboot, and I proved it:
  
 ```bash
 sudo reboot
-# after reboot:
+# after the reboot:
 ip route
 ping -c 3 8.8.8.8
 ping -c 3 google.com
 ```
  
-All three succeeded after the reboot (8.8.8.8: 3/3, 122–126 ms; google.com resolved and answered 3/3).
+All three succeeded after the reboot (8.8.8.8: 3/3, 122-126 ms; google.com resolved and answered 3/3).
+ 
+**Decisions and alternatives (Linux):**
+ 
+- *Permanent state = original DHCP configuration, not a hand-written `routes:` block.* Alternative: keep the static address and add `routes: - to: default via: 192.168.100.2`. That also survives a reboot, but it hard-codes the gateway and address, and breaks again if the network changes. DHCP keeps the machine configured the same way as the rest of the office.
+- *`ip route add` was used only as a test.* It proves the missing route is a cause, but it lives in kernel memory and is lost on reboot, so it is not a fix.
+- *Used `netplan apply`, not a reboot, to test configuration changes.* Alternative: `netplan try`, which rolls back automatically if connectivity is lost. With a working console on the VM, `apply` was acceptable, but `try` is safer on a remote machine.
+- *Wrote the YAML with `tee` instead of editing in `nano`.* Pasting into nano over SSH broke the indentation; `tee` writes the file exactly as given.
  
 ### 3.2 Windows (CMD)
  
@@ -150,20 +156,20 @@ netsh interface ip set dns name="Ethernet0" static 192.168.100.250
  
 Windows replied "The configured DNS server is incorrect or does not exist" but applied the setting. `ipconfig /all` then showed `DNS Servers : 192.168.100.250` while address, gateway and `DHCP Enabled : Yes` were unchanged.
  
-**Diagnosis:**
+**Diagnosis** (rows 6-12 of the transcript):
  
 ```cmd
-ping 192.168.100.2        & 4/4, <1 ms: gateway reachable
-ping 8.8.8.8              & 4/4: routing and internet by IP work
-ping google.com           & "could not find host": name resolution fails
-nslookup google.com       & timeouts against 192.168.100.250
+ping 192.168.100.2                  & 4/4, <1 ms: gateway reachable
+ping 8.8.8.8                        & 4/4: routing and internet by IP work
+ping google.com                     & "could not find host": name resolution fails
+nslookup google.com                 & timeouts against 192.168.100.250
 nslookup google.com 192.168.100.2   & answers: gateway DNS works
 nslookup google.com 8.8.8.8         & answers: public DNS works
 ```
  
-Reading: layers 1–4 are fine; only the configured DNS server `192.168.100.250` is dead. Note: `Server: UnKnown` appeared for the working server `.2` as well (no reverse record), so it is **not** evidence of a fault by itself; the series of `DNS request timed out` is. Also, one `nslookup` command was typed twice by mistake and ran as `google.comnslookup google.com` (typo; it still executed).
+Reading: layers 1-4 are fine; only the configured DNS server `192.168.100.250` is dead. Note: `Server: UnKnown` appeared for the working server `.2` as well (no reverse record), so it is not evidence of a fault by itself; the series of `DNS request timed out` is. One `nslookup` command was typed twice by mistake and ran as `google.comnslookup google.com`; it still executed. The Windows search was direct and had no real dead end; the dead ends of this ticket are on Linux.
  
-**Fix (persistent, written to the system configuration):**
+**Fix:**
  
 ```cmd
 netsh interface ip set dns name="Ethernet0" dhcp
@@ -173,42 +179,58 @@ ping google.com
 nslookup google.com
 ```
  
-DNS returned to `192.168.100.2` and `google.com` answered 4/4.
+DNS returned to `192.168.100.2` and `google.com` answered 4/4. Then I rebooted (`shutdown /r /t 0`) and checked again: `DNS Servers` was still `192.168.100.2` and `ping google.com` answered 4/4. The address changed from `.142` to `.141` because DHCP issued a new lease; this does not affect the fix.
  
-**Reboot check:**
+**Decisions and alternatives (Windows):**
  
-```cmd
-shutdown /r /t 0
-ipconfig /all > %USERPROFILE%\after-reboot.txt
-ping google.com >> %USERPROFILE%\after-reboot.txt
-type %USERPROFILE%\after-reboot.txt
-```
- 
-After the reboot `DNS Servers` was still `192.168.100.2` and `ping google.com` answered 4/4. The address changed from `.142` to `.141` because DHCP issued a new lease; this does not affect the fix.
+- *Returned DNS to DHCP instead of typing a server by hand.* Alternative 1: a manual `8.8.8.8` works but does not know internal names such as the file server. Alternative 2: a manual `192.168.100.2` works today but breaks again if the network or DHCP settings change. DHCP keeps the machine identical to the others in the office.
+- *Used `netsh`, which writes to the system configuration,* instead of changing the setting in a graphical window, because the task requires CMD and because it is repeatable as a command.
+- *Tested each DNS server separately with `nslookup google.com <server>`* before changing anything, so the fix was based on proof that only `192.168.100.250` was bad, not on a guess.
  
 ### 3.3 Which shell made the search easier
  
-`[FILL IN in your own words — one short paragraph.]` Material from my work: in bash, `ip neigh` showed immediately that the gateway failed at the ARP level (`FAILED`) while another neighbour was `REACHABLE`, and `resolvectl status` showed the DNS configuration clearly. In CMD, `nslookup google.com <server>` let me test each DNS server separately, which proved that only `192.168.100.250` was bad. On Windows I found nothing as direct as `ip neigh` for the ARP level, so for a routing or link fault I found bash faster; for a DNS fault the two were equal.
+For the **routing/link** part, bash was easier: `ip neigh` showed immediately that the gateway failed at the ARP level (`FAILED`) while another neighbour was `REACHABLE`, and `resolvectl status` showed the DNS configuration clearly; I found nothing as direct in CMD. For the **DNS** part, CMD was just as good: `ipconfig /all` put address, gateway and DNS server on one screen, and `nslookup google.com <server>` let me test each DNS server separately. On Linux the same information is spread over `ip route`, `/etc/resolv.conf` and `resolvectl status`. Bash also made saving output easy with `| tee file`. The hardest part in both shells was reading long outputs and avoiding typing mistakes.
  
 ### 3.4 Plain explanation for the requester
  
-See `explanation.md` (three sentences, non-technical).
+See [explanation.md](explanation.md) (three sentences, non-technical).
  
 ## 4. Evidence
  
+Outputs were copied from the terminals as I worked. All files are in `evidence/`.
+ 
+**Linux**
+ 
 | File | What it proves |
 |---|---|
-| `transcript-linux.md` | Full layer-by-layer diagnosis of the Linux machine, with dead ends |
-| `transcript-windows.md` | Full diagnosis of the Windows machine |
-| `explanation.md` | Three-sentence explanation of the fault for a non-technical reader |
-| `evidence/linux-after-reboot.txt` | Linux: default route and internet/DNS work after a reboot, so the fix is permanent |
-| `evidence/netplan-original.yaml` | The original DHCP netplan configuration that was restored |
-| `evidence/windows-after-reboot.txt` | Windows: DNS server is `192.168.100.2` and `ping google.com` works after a reboot |
+| `linux-01-baseline-route.txt` | Healthy machine: default route via 192.168.100.2 from DHCP |
+| `netplan-original.yaml` | The original DHCP configuration (as shown by `sudo cat` before the change) |
+| `linux-02-netplan-yaml-error.txt` | My indentation mistake while introducing the fault; netplan refused the file |
+| `linux-03-after-fault-diagnosis.txt` | After the fault: no default route, `Network is unreachable`, DNS error as a consequence |
+| `linux-04-neighbours-and-resolver.txt` | Gateway FAILED at ARP level; resolver is the normal local stub |
+| `linux-05-temporary-route-dead-end.txt` | The dead end: manual route added, gateway still unreachable; DNS configured correctly |
+| `linux-06-gateway-still-unreachable.txt` | Confirms the cause was outside the VM configuration |
+| `linux-07-gateway-reachable-again.txt` | Gateway answers and is REACHABLE after the host-side checks |
+| `linux-08-internet-and-dns-working.txt` | Default route from DHCP; internet by IP and by name work |
+| `linux-09-netplan-restored.txt` | The persistent configuration is the original; address is dynamic again |
+| `linux-after-reboot.txt` | The fix survived a reboot |
+ 
+**Windows**
+ 
+| File | What it proves |
+|---|---|
+| `windows-01-baseline.txt` | Healthy machine: DHCP, gateway and DNS `192.168.100.2`, internet and names work |
+| `windows-02-fault-applied.txt` | The fault: DNS set to 192.168.100.250, everything else unchanged |
+| `windows-03-ping-diagnosis.txt` | Gateway and internet by IP work; names do not resolve |
+| `windows-04-nslookup.txt` | The configured DNS server times out; other DNS servers answer: only the setting is wrong |
+| `windows-05-fix-and-verify.txt` | After `netsh ... dhcp` DNS is `192.168.100.2` and names resolve |
+| `windows-after-reboot.txt` | The fix survived a reboot |
  
 ## 5. What I would do differently
  
-- Check the **host** (VMware NAT service and virtual network settings) before suspecting the VM configuration. I lost time on the Linux machine because the gateway did not answer for a reason outside the VM, and my first temporary fix (`ip route add`) was incomplete because I assumed the missing route was the only problem.
-- Edit YAML over SSH with `tee` from the start instead of pasting into `nano`; the indentation error cost me a retry.
-- Check which machine a terminal belongs to before running `scp`. I ran it inside the VM instead of on the host, and used a Windows path (`.\evidence\...`) on Linux, which created a wrongly named file. I also had to fix file ownership because I made the backup with `sudo`.
-- Take clean, un-typo'd transcripts as I go. One `nslookup` command ran as `google.comnslookup google.com`, and I wrote down my reading of `Server: UnKnown` too early.
-- **Limitation:** there was no shared folder in my lab network, so I could not test the original symptom ("cannot open the shared folder") directly. I only verified connectivity and name resolution. With a real SMB share I would also test `smbclient -L //<server> -N` on Linux and `net view \\<server>` on Windows.
+- **Check the host first** (VMware NAT service and virtual network settings) before suspecting the VM configuration. On Linux I assumed the missing default route was the only problem, and my first temporary fix (`ip route add`) was incomplete because the gateway was failing for a reason outside the VM.
+- **Write down every action, including those on the host.** I did not record which host-side check made the gateway answer again, nor the command that put the original netplan file back, so I can show the resulting state (rows 20-22 of the Linux transcript) but not the exact trigger. Next time I would copy each command into the transcript the moment I run it.
+- **Edit YAML over SSH with `tee` from the start** instead of pasting into `nano`; the indentation error cost me a retry.
+- **Check which machine a terminal belongs to before running `scp`.** I ran it inside the VM instead of on the host and used a Windows path (`.\evidence\...`) on Linux, which created a wrongly named file; I also had to fix file ownership because I made the backup with `sudo`.
+- **Type commands more carefully.** One `nslookup` ran as `google.comnslookup google.com`, and I read `Server: UnKnown` as a sign of a fault before noticing that it also appears for the working server.
+- **Test the original symptom.** There was no shared folder in my lab, so I verified connectivity and name resolution only. With a real SMB share I would also run `smbclient -L //<server> -N` on Linux and `net view \\<server>` on Windows to confirm the intern's actual problem is gone.
