@@ -28,3 +28,14 @@ Rows 1-4 are the baseline of the healthy machine. Row 5 is where I introduced th
 - Fault I introduced: a non-existent DNS server (`192.168.100.250`) set on `Ethernet0`.
 - Symptom: ping by IP works, ping by name fails.
 - Fix: `netsh interface ip set dns name="Ethernet0" dhcp`, verified after a reboot.
+ 
+## Evidence files for the rows
+ 
+| Rows | File |
+|---|---|
+| 1-4 | `evidence/windows-01-baseline.txt` |
+| 5-6 | `evidence/windows-02-fault-applied.txt` |
+| 7-9 | `evidence/windows-03-ping-diagnosis.txt` |
+| 10-12 | `evidence/windows-04-nslookup.txt` |
+| 13-17 | `evidence/windows-05-fix-and-verify.txt` |
+| 18 | `evidence/windows-after-reboot.txt` |
