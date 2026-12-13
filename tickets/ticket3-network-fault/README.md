@@ -1,7 +1,6 @@
 # Ticket 3 — Network fault diagnosis
  
 **Author:** Azat Zhansaya
-**Folder:** `tickets/ticket3-network-fault/`
  
 ## 1. What was asked
  
