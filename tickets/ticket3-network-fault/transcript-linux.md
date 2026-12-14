@@ -33,17 +33,17 @@ Rows 1-2 are the baseline of the healthy machine. Rows 3-5 are where I introduce
  
 | Rows | File |
 |---|---|
-| 1-2 | `evidence/linux-01-baseline-route.txt` |
-| 3 | `evidence/netplan-original.yaml` |
-| 4 | `evidence/linux-02-netplan-yaml-error.txt` |
-| 6-10 | `evidence/linux-03-after-fault-diagnosis.txt` |
-| 11-12 | `evidence/linux-04-neighbours-and-resolver.txt` |
-| 13-15 | `evidence/linux-05-temporary-route-dead-end.txt` |
-| 16 | `evidence/linux-06-gateway-still-unreachable.txt` |
-| 20 | `evidence/linux-07-gateway-reachable-again.txt` |
-| 21 | `evidence/linux-08-internet-and-dns-working.txt` |
-| 22 | `evidence/linux-09-netplan-restored.txt` |
-| 23 | `evidence/linux-after-reboot.txt` |
+| 1-2 | [evidence/linux-01-baseline-route.txt](evidence/linux-01-baseline-route.txt) |
+| 3 | [evidence/linux-00-netplan-original.yaml](evidence/linux-00-netplan-original.yaml) |
+| 4 | [evidence/linux-02-netplan-yaml-error.txt](evidence/linux-02-netplan-yaml-error.txt) |
+| 6-10 | [evidence/linux-03-after-fault-diagnosis.txt](evidence/linux-03-after-fault-diagnosis.txt) |
+| 11-12 | [evidence/linux-04-neighbours-and-resolver.txt](evidence/linux-04-neighbours-and-resolver.txt) |
+| 13-15 | [evidence/linux-05-temporary-route-dead-end.txt](evidence/linux-05-temporary-route-dead-end.txt) |
+| 16 | [evidence/linux-06-gateway-still-unreachable.txt](evidence/linux-06-gateway-still-unreachable.txt) |
+| 20 | [evidence/linux-07-gateway-reachable-again.txt](evidence/linux-07-gateway-reachable-again.txt) |
+| 21 | [evidence/linux-08-internet-and-dns-working.txt](evidence/linux-08-internet-and-dns-working.txt) |
+| 22 | [evidence/linux-09-netplan-restored.txt](evidence/linux-09-netplan-restored.txt) |
+| 23 | [evidence/linux-10-after-reboot.txt](evidence/linux-10-after-reboot.txt) |
  
 ## Summary
  
