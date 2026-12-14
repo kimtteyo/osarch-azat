@@ -1,6 +1,7 @@
 # Ticket 3 — The intern cannot see the shared folder
  
 **Author:** Azat Zhansaya
+**Folder:** `tickets/ticket3-network-fault/`
  
 ## 1. What was asked
  
@@ -86,6 +87,16 @@ sudo netplan apply
  
 My first attempt, editing the file in `nano` over SSH, failed with `Invalid YAML: inconsistent indentation` (line 21, `match:`). Netplan refused the file, so the network stayed up. Writing the whole file with `tee` fixed it.
  
+**Use your own values.** The file name, interface (`ens33`), address (`192.168.100.130/24`) and MAC address in the YAML above are from my machine. Replace them with yours (`ls /etc/netplan/`, `ip addr`, `ip route`) before running anything.
+ 
+**Backup and restore.** Make the copy *before* the fault, and use it to restore the original configuration afterwards:
+ 
+```bash
+sudo cp /etc/netplan/00-installer-config.yaml ~/netplan-backup.yaml     # before the fault
+sudo cp ~/netplan-backup.yaml /etc/netplan/00-installer-config.yaml     # to restore
+sudo netplan apply
+```
+ 
 **Diagnosis** (rows 6-16 of the transcript):
  
 ```bash
@@ -159,12 +170,18 @@ Windows replied "The configured DNS server is incorrect or does not exist" but a
 **Diagnosis** (rows 6-12 of the transcript):
  
 ```cmd
-ping 192.168.100.2                  & 4/4, <1 ms: gateway reachable
-ping 8.8.8.8                        & 4/4: routing and internet by IP work
-ping google.com                     & "could not find host": name resolution fails
-nslookup google.com                 & timeouts against 192.168.100.250
-nslookup google.com 192.168.100.2   & answers: gateway DNS works
-nslookup google.com 8.8.8.8         & answers: public DNS works
+REM gateway reachable (4/4, <1 ms)
+ping 192.168.100.2
+REM routing and internet by IP work (4/4)
+ping 8.8.8.8
+REM names do not resolve: "could not find host"
+ping google.com
+REM timeouts against 192.168.100.250
+nslookup google.com
+REM answers: gateway DNS works
+nslookup google.com 192.168.100.2
+REM answers: public DNS works
+nslookup google.com 8.8.8.8
 ```
  
 Reading: layers 1-4 are fine; only the configured DNS server `192.168.100.250` is dead. Note: `Server: UnKnown` appeared for the working server `.2` as well (no reverse record), so it is not evidence of a fault by itself; the series of `DNS request timed out` is. One `nslookup` command was typed twice by mistake and ran as `google.comnslookup google.com`; it still executed. The Windows search was direct and had no real dead end; the dead ends of this ticket are on Linux.
@@ -195,7 +212,22 @@ For the **routing/link** part, bash was easier: `ip neigh` showed immediately th
  
 See [explanation.md](explanation.md) (three sentences, non-technical).
  
+### 3.5 Reproduction by another person
+ 
+Ayaulym Amangeldi (CYB26-1) followed section 3 of this README on her own virtual machines on 14.12.2026: Windows 11 and Ubuntu 26.04 Server, VMware NAT, network 192.168.245.0/24 (mine is 192.168.100.0/24). On both machines the fault appeared as described and the fix survived a reboot. Her review and her command outputs are in [review/feedback-from-amangeldi.md](review/feedback-from-amangeldi.md).
+ 
+Her review found gaps that I corrected in this README:
+ 
+- The Linux permanent fix had no command, so she had to use her own backup. I added the backup and restore commands (section 3.1).
+- My address, MAC address and file name in the YAML are mine; I added a note to replace them with the reader's own values (section 3.1).
+- The `&` in the Windows diagnosis comments would make CMD run the comment text as a command. I replaced them with `REM` lines (section 3.2).
+- Evidence file names were numbered inconsistently. I renamed them (`linux-00-netplan-original.yaml`, `linux-10-after-reboot.txt`, `windows-06-after-reboot.txt`).
+ 
+Two of her suggestions I did **not** apply: saving all outputs with `tee` or `script` (my outputs were copied from the terminal by hand, which I now state openly), and recording the time of each host check for the VMware problem (I did not note the times while working and will not reconstruct them from memory).
+ 
 ## 4. Evidence
+ 
+Independent reproduction by another student: see `review/`.
  
 Outputs were copied from the terminals as I worked. All files are in `evidence/`.
  
@@ -204,7 +236,7 @@ Outputs were copied from the terminals as I worked. All files are in `evidence/`
 | File | What it proves |
 |---|---|
 | `linux-01-baseline-route.txt` | Healthy machine: default route via 192.168.100.2 from DHCP |
-| `netplan-original.yaml` | The original DHCP configuration (as shown by `sudo cat` before the change) |
+| `linux-00-netplan-original.yaml` | The original DHCP configuration (as shown by `sudo cat` before the change) |
 | `linux-02-netplan-yaml-error.txt` | My indentation mistake while introducing the fault; netplan refused the file |
 | `linux-03-after-fault-diagnosis.txt` | After the fault: no default route, `Network is unreachable`, DNS error as a consequence |
 | `linux-04-neighbours-and-resolver.txt` | Gateway FAILED at ARP level; resolver is the normal local stub |
@@ -213,7 +245,7 @@ Outputs were copied from the terminals as I worked. All files are in `evidence/`
 | `linux-07-gateway-reachable-again.txt` | Gateway answers and is REACHABLE after the host-side checks |
 | `linux-08-internet-and-dns-working.txt` | Default route from DHCP; internet by IP and by name work |
 | `linux-09-netplan-restored.txt` | The persistent configuration is the original; address is dynamic again |
-| `linux-after-reboot.txt` | The fix survived a reboot |
+| `linux-10-after-reboot.txt` | The fix survived a reboot |
  
 **Windows**
  
@@ -224,7 +256,7 @@ Outputs were copied from the terminals as I worked. All files are in `evidence/`
 | `windows-03-ping-diagnosis.txt` | Gateway and internet by IP work; names do not resolve |
 | `windows-04-nslookup.txt` | The configured DNS server times out; other DNS servers answer: only the setting is wrong |
 | `windows-05-fix-and-verify.txt` | After `netsh ... dhcp` DNS is `192.168.100.2` and names resolve |
-| `windows-after-reboot.txt` | The fix survived a reboot |
+| `windows-06-after-reboot.txt` | The fix survived a reboot |
  
 ## 5. What I would do differently
  
