@@ -21,7 +21,7 @@ Rows 1-4 are the baseline of the healthy machine. Row 5 is where I introduced th
 | 15 | `ipconfig /all` | `DNS Servers : 192.168.100.2` | `DNS Servers : 192.168.100.2`, DHCP Yes | DNS is from DHCP again, as in row 1 |
 | 16 | `ping google.com` | replies | 4/4, 125-199 ms (142.251.14.100) | name resolution works |
 | 17 | `nslookup google.com` | an IP address | `Server: UnKnown`, `Address: 192.168.100.2`, 142.251.14.100 | queries go to the correct server |
-| 18 | `shutdown /r /t 0`, then `ipconfig /all` and `ping google.com` | DNS .2 kept, name resolves | `DNS Servers : 192.168.100.2`, DHCP Yes, ping 4/4 (117-132 ms); address changed to `192.168.100.141` by a new DHCP lease | **the fix survived a reboot.** The new address is normal with DHCP. Evidence: `evidence/windows-after-reboot.txt` |
+| 18 | `shutdown /r /t 0`, then `ipconfig /all` and `ping google.com` | DNS .2 kept, name resolves | `DNS Servers : 192.168.100.2`, DHCP Yes, ping 4/4 (117-132 ms); address changed to `192.168.100.141` by a new DHCP lease | **the fix survived a reboot.** The new address is normal with DHCP. Evidence: [evidence/windows-06-after-reboot.txt](evidence/windows-06-after-reboot.txt) |
  
 ## Summary
  
@@ -33,9 +33,10 @@ Rows 1-4 are the baseline of the healthy machine. Row 5 is where I introduced th
  
 | Rows | File |
 |---|---|
-| 1-4 | `evidence/windows-01-baseline.txt` |
-| 5-6 | `evidence/windows-02-fault-applied.txt` |
-| 7-9 | `evidence/windows-03-ping-diagnosis.txt` |
-| 10-12 | `evidence/windows-04-nslookup.txt` |
-| 13-17 | `evidence/windows-05-fix-and-verify.txt` |
-| 18 | `evidence/windows-after-reboot.txt` |
+| 1-4 | [evidence/windows-01-baseline.txt](evidence/windows-01-baseline.txt) |
+| 5-6 | [evidence/windows-02-fault-applied.txt](evidence/windows-02-fault-applied.txt) |
+| 7-9 | [evidence/windows-03-ping-diagnosis.txt](evidence/windows-03-ping-diagnosis.txt) |
+| 10-12 | [evidence/windows-04-nslookup.txt](evidence/windows-04-nslookup.txt) |
+| 13-17 | [evidence/windows-05-fix-and-verify.txt](evidence/windows-05-fix-and-verify.txt) |
+| 18 | [evidence/windows-06-after-reboot.txt](evidence/windows-06-after-reboot.txt) |
+ 
