@@ -1,0 +1,49 @@
+System Boot Time:              12/14/2026, 1:26:02 PM
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-SGCK69I
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet0:
+
+   Connection-specific DNS Suffix  . : localdomain
+   Description . . . . . . . . . . . : Intel(R) 82574L Gigabit Network Connection
+   Physical Address. . . . . . . . . : 00-0C-29-F5-28-FC
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::f14c:8ddc:7760:dac7%3(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 192.168.245.130(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Monday, December 14, 2026 1:26:23 PM
+   Lease Expires . . . . . . . . . . : Monday, December 14, 2026 1:56:23 PM
+   Default Gateway . . . . . . . . . : 192.168.245.2
+   DHCP Server . . . . . . . . . . . : 192.168.245.254
+   DHCPv6 IAID . . . . . . . . . . . : 83889193
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-70-B3-11-00-0C-29-F5-28-FC
+   DNS Servers . . . . . . . . . . . : 192.168.245.2
+   Primary WINS Server . . . . . . . : 192.168.245.2
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Ethernet adapter Bluetooth Network Connection:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Bluetooth Device (Personal Area Network)
+   Physical Address. . . . . . . . . : 44-F7-9F-60-C7-18
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Pinging google.com [108.177.14.138] with 32 bytes of data:
+Reply from 108.177.14.138: bytes=32 time=113ms TTL=128
+Reply from 108.177.14.138: bytes=32 time=106ms TTL=128
+Reply from 108.177.14.138: bytes=32 time=115ms TTL=128
+Reply from 108.177.14.138: bytes=32 time=122ms TTL=128
+
+Ping statistics for 108.177.14.138:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 106ms, Maximum = 122ms, Average = 114ms
