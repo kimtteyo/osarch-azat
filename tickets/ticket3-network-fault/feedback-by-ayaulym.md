@@ -62,19 +62,22 @@ Also a short note that the address, gateway and MAC in the YAML need to be chang
 
 ## Evidence
 
+## Evidence
+ 
 **Windows** (VM clock, UTC+6)
-- [win-00-my-machine.txt](win-00-my-machine.txt) - the test ran on my machine: `DESKTOP-SGCK69I`, 192.168.245.130
-- [win-01-broken.txt](win-01-broken.txt) - after the README's fault command, names do not resolve
-- [win-02-fixed.txt](win-02-fixed.txt) - after the README's fix: DNS 192.168.245.2, ping and nslookup work
-- [win-03-history.txt](win-03-history.txt) - every command I typed before the reboot
-- [win-04-after-reboot.txt](win-04-after-reboot.txt) - rebooted at 13:26, after the fix, and it still works
-- [win-05-console.txt](win-05-console.txt) - the full CMD window with timestamps
-
+- [win-00-my-machine.txt](../evidence/review-evidence/win-00-my-machine.txt) - the test ran on my machine: `DESKTOP-SGCK69I`, 192.168.245.130
+- [win-01-broken.txt](../evidence/review-evidence/win-01-broken.txt) - after the README's fault command, names do not resolve
+- [win-02-fixed.txt](../evidence/review-evidence/win-02-fixed.txt) - after the README's fix: DNS 192.168.245.2, ping and nslookup work
+- [win-03-history.txt](../evidence/review-evidence/win-03-history.txt) - every command I typed before the reboot
+- [win-04-after-reboot.txt](../evidence/review-evidence/win-04-after-reboot.txt) - rebooted at 13:26, after the fix, and it still works
+- [win-05-console.txt](../evidence/review-evidence/win-05-console.txt) - the full CMD window with timestamps
+ 
 **Linux** (VM clock, UTC)
-- [session.log](session.log) - the full recorded session, before and after the reboot
-- [linux-00-my-machine.txt](linux-00-my-machine.txt) - the test ran on my machine: `lab01`, 192.168.245.129
-- [linux-01-netplan-original.txt](linux-01-netplan-original.txt) - my netplan file before the fault
-- [linux-02-broken.txt](linux-02-broken.txt) - after the README's fault: no default route, `Network is unreachable`
-- [linux-03-temporary-fix.txt](linux-03-temporary-fix.txt) - the README's `ip route add` brings the internet back
-- [linux-04-fixed.txt](linux-04-fixed.txt) - after restoring netplan: DHCP address and route, google.com works
-- [linux-05-after-reboot.txt](linux-05-after-reboot.txt) - rebooted at 08:17, after the fix, and it still works
+- [session.log](../evidence/review-evidence/session.log) - the full recorded session, before and after the reboot
+- [linux-00-my-machine.txt](../evidence/review-evidence/linux-00-my-machine.txt) - the test ran on my machine: `lab01`, 192.168.245.129
+- [linux-01-netplan-original.txt](../evidence/review-evidence/linux-01-netplan-original.txt) - my netplan file before the fault
+- [linux-02-broken.txt](../evidence/review-evidence/linux-02-broken.txt) - after the README's fault: no default route, `Network is unreachable`
+- [linux-03-temporary-fix.txt](../evidence/review-evidence/linux-03-temporary-fix.txt) - the README's `ip route add` brings the internet back
+- [linux-04-fixed.txt](../evidence/review-evidence/linux-04-fixed.txt) - after restoring netplan: DHCP address and route, google.com works
+- [linux-05-after-reboot.txt](../evidence/review-evidence/linux-05-after-reboot.txt) - rebooted at 08:17, after the fix, and it still works
+ 
