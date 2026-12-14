@@ -1,3 +1,0 @@
-192.168.245.0/24 dev ens33 proto kernel scope link src 192.168.245.129 
-ping: connect: Network is unreachable
-ping: google.com: Temporary failure in name resolution
