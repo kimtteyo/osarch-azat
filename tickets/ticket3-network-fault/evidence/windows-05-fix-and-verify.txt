@@ -1,0 +1,20 @@
+# Proves: after 'netsh ... dhcp' DNS is 192.168.100.2 again and names resolve.
+C:\Windows\System32>netsh interface ip set dns name="Ethernet0" dhcp
+
+C:\Windows\System32>ipconfig /flushdns
+Successfully flushed the DNS Resolver Cache.
+
+C:\Windows\System32>ipconfig /all   (Ethernet0, relevant lines)
+   DHCP Enabled. . . . . . . . . . . : Yes
+   DNS Servers . . . . . . . . . . . : 192.168.100.2
+
+C:\Windows\System32>ping google.com
+Pinging google.com [142.251.14.100] with 32 bytes of data:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss), Minimum = 125ms, Maximum = 199ms, Average = 148ms
+
+C:\Windows\System32>nslookup google.com
+Server:  UnKnown
+Address:  192.168.100.2
+
+Name:    google.com.localdomain
+Address:  142.251.14.100

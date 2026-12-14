@@ -1,0 +1,16 @@
+# Proves: default route comes from DHCP, and internet by IP and by name both work.
+zhansaya@lab01:~$ ip route
+default via 192.168.100.2 dev ens33 proto dhcp src 192.168.100.130 metric 100
+192.168.100.0/24 dev ens33 proto kernel scope link src 192.168.100.130 metric 100
+192.168.100.2 dev ens33 proto dhcp scope link src 192.168.100.130 metric 100
+zhansaya@lab01:~$ ping -c 3 8.8.8.8
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=207 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=114 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=128 time=151 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2153ms
+zhansaya@lab01:~$ ping -c 3 google.com
+PING google.com (142.251.20.113) 56(84) bytes of data.
+64 bytes from bx-in-f113.1e100.net (142.251.20.113): icmp_seq=1 ttl=128 time=104 ms
+64 bytes from bx-in-f113.1e100.net (142.251.20.113): icmp_seq=2 ttl=128 time=120 ms
+64 bytes from bx-in-f113.1e100.net (142.251.20.113): icmp_seq=3 ttl=128 time=120 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2160ms

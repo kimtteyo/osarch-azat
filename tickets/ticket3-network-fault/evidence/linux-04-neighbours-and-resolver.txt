@@ -1,0 +1,10 @@
+# Proves: the gateway 192.168.100.2 failed at ARP level while 192.168.100.1 answered; the local resolver stub is normal.
+zhansaya@lab01:~$ ip neigh
+8.8.8.8 dev ens33 FAILED
+192.168.100.2 dev ens33 FAILED
+192.168.100.1 dev ens33 lladdr 00:50:56:c0:00:08 REACHABLE
+zhansaya@lab01:~$ cat /etc/resolv.conf
+(comment lines omitted)
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .

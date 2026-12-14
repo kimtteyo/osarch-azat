@@ -1,0 +1,32 @@
+# Proves: the configured DNS server times out while 192.168.100.2 and 8.8.8.8 answer, so only the DNS setting is wrong.
+C:\Windows\System32>nslookup google.comnslookup google.com     (typo, the command still ran)
+*** Can't find server address for 'google.com':
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  192.168.100.250
+
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+*** Request to UnKnown timed-out
+
+C:\Windows\System32>nslookup google.com 192.168.100.2
+Server:  UnKnown
+Address:  192.168.100.2
+
+Name:    google.com.localdomain
+Address:  142.251.14.138
+
+C:\Windows\System32>nslookup google.com 8.8.8.8
+Server:  dns.google
+Address:  8.8.8.8
+
+Non-authoritative answer:
+Name:    google.com
+Addresses:  (IPv6 and IPv4 addresses returned, e.g. 142.250.154.102)

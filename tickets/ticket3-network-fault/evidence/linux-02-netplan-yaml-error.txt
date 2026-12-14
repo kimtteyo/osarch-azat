@@ -1,0 +1,6 @@
+# Proves: my own indentation mistake while introducing the fault; netplan refused the file and the network stayed up.
+# my own mistake while introducing the fault (bad indentation); netplan refused the file, network stayed up
+zhansaya@lab01:~$ sudo netplan apply
+/etc/netplan/00-installer-config.yaml:21:12: Invalid YAML: inconsistent indentation:
+      match:
+           ^

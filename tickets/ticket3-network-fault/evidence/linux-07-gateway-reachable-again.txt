@@ -1,0 +1,14 @@
+# Proves: the gateway answers and is REACHABLE again after the host-side checks.
+# after the host-side checks (VMware NAT service, NAT settings, adapter type)
+zhansaya@lab01:~$ ping -c 3 192.168.100.2
+PING 192.168.100.2 (192.168.100.2) 56(84) bytes of data.
+64 bytes from 192.168.100.2: icmp_seq=1 ttl=128 time=0.878 ms
+64 bytes from 192.168.100.2: icmp_seq=2 ttl=128 time=0.434 ms
+64 bytes from 192.168.100.2: icmp_seq=3 ttl=128 time=0.560 ms
+
+--- 192.168.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.434/0.624/0.878/0.186 ms
+zhansaya@lab01:~$ ip neigh
+192.168.100.2 dev ens33 lladdr 00:50:56:f4:6b:63 REACHABLE
+192.168.100.1 dev ens33 lladdr 00:50:56:c0:00:08 REACHABLE

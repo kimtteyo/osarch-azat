@@ -1,0 +1,14 @@
+# Proves: gateway and internet by IP address work, but names do not resolve.
+C:\Windows\System32>ping 192.168.100.2
+Reply from 192.168.100.2: bytes=32 time<1ms TTL=128 (x4)
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\Windows\System32>ping 8.8.8.8
+Reply from 8.8.8.8: bytes=32 time=380ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=146ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=150ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=131ms TTL=128
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\Windows\System32>ping google.com
+Ping request could not find host google.com. Please check the name and try again.

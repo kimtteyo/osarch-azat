@@ -1,0 +1,14 @@
+# Proves: the gateway still did not answer after the route was added, so the cause was outside the VM configuration.
+zhansaya@lab01:~$ ping -c 3 192.168.100.2
+PING 192.168.100.2 (192.168.100.2) 56(84) bytes of data.
+From 192.168.100.130 icmp_seq=1 Destination Host Unreachable
+From 192.168.100.130 icmp_seq=2 Destination Host Unreachable
+From 192.168.100.130 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.100.2 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2052ms
+pipe 3
+zhansaya@lab01:~$ ip neigh
+8.8.8.8 dev ens33 FAILED
+192.168.100.2 dev ens33 FAILED
+192.168.100.1 dev ens33 lladdr 00:50:56:c0:00:08 DELAY

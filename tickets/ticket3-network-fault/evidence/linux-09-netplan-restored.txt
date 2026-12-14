@@ -1,0 +1,17 @@
+# Proves: the persistent netplan configuration is the original one and the address is dynamic again.
+zhansaya@lab01:~$ sudo cat /etc/netplan/00-installer-config.yaml
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: 00:0c:29:e4:0a:4c
+      set-name: ens33
+  version: 2
+zhansaya@lab01:~$ ip addr show ens33
+2: ens33: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 00:0c:29:e4:0a:4c brd ff:ff:ff:ff:ff:ff
+    inet 192.168.100.130/24 metric 100 brd 192.168.100.255 scope global dynamic ens33
+       valid_lft 1726sec preferred_lft 1726sec

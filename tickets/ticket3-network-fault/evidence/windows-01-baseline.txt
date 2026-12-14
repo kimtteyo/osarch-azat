@@ -1,0 +1,25 @@
+# Proves: healthy Windows machine: DHCP, gateway and DNS 192.168.100.2, internet and names work.
+# healthy machine, before the fault
+C:\Windows\System32>ipconfig /all
+Ethernet adapter Ethernet0:
+   Connection-specific DNS Suffix  . : localdomain
+   Description . . . . . . . . . . . : Intel(R) 82574L Gigabit Network Connection
+   Physical Address. . . . . . . . . : 00-0C-29-97-54-A8
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.100.142(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.100.2
+   DHCP Server . . . . . . . . . . . : 192.168.100.254
+   DNS Servers . . . . . . . . . . . : 192.168.100.2
+
+C:\Windows\System32>route print   (IPv4 section, first active route)
+          0.0.0.0          0.0.0.0    192.168.100.2  192.168.100.142     25
+Persistent Routes:
+  None
+
+C:\Windows\System32>ping 8.8.8.8
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss), Minimum = 134ms, Maximum = 169ms, Average = 143ms
+
+C:\Windows\System32>ping google.com
+Pinging google.com [142.251.20.113] with 32 bytes of data:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss), Minimum = 123ms, Maximum = 141ms, Average = 129ms

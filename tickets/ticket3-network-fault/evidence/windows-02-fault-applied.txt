@@ -1,0 +1,10 @@
+# Proves: the fault: DNS set to 192.168.100.250 while address and gateway stayed unchanged.
+C:\Windows\System32>netsh interface ip set dns name="Ethernet0" static 192.168.100.250
+
+The configured DNS server is incorrect or does not exist.
+
+C:\Windows\System32>ipconfig /all   (Ethernet0, relevant lines)
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.100.142(Preferred)
+   Default Gateway . . . . . . . . . : 192.168.100.2
+   DNS Servers . . . . . . . . . . . : 192.168.100.250

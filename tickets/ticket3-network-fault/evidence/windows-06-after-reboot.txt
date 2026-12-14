@@ -1,0 +1,40 @@
+# Proves: the fix survived a reboot: DNS is still 192.168.100.2 and ping google.com works.
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-P17KP7A
+   Primary Dns Suffix  . . . . . . . :
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet0:
+
+   Connection-specific DNS Suffix  . : localdomain
+   Description . . . . . . . . . . . : Intel(R) 82574L Gigabit Network Connection
+   Physical Address. . . . . . . . . : 00-0C-29-97-54-A8
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::6da3:aabb:1692:49b%6(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.100.141(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Monday, December 14, 2026 12:12:22 AM
+   Lease Expires . . . . . . . . . . : Monday, December 14, 2026 12:42:22 AM
+   Default Gateway . . . . . . . . . : 192.168.100.2
+   DHCP Server . . . . . . . . . . . : 192.168.100.254
+   DHCPv6 IAID . . . . . . . . . . . : 100666409
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-6C-16-01-00-0C-29-97-54-A8
+   DNS Servers . . . . . . . . . . . : 192.168.100.2
+   Primary WINS Server . . . . . . . : 192.168.100.2
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Pinging google.com [142.251.14.138] with 32 bytes of data:
+Reply from 142.251.14.138: bytes=32 time=129ms TTL=128
+Reply from 142.251.14.138: bytes=32 time=132ms TTL=128
+Reply from 142.251.14.138: bytes=32 time=117ms TTL=128
+Reply from 142.251.14.138: bytes=32 time=121ms TTL=128
+
+Ping statistics for 142.251.14.138:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 117ms, Maximum = 132ms, Average = 124ms

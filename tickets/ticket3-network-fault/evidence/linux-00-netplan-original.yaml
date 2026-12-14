@@ -1,0 +1,11 @@
+# Proves: the original DHCP netplan configuration, as shown by 'sudo cat' before the fault was introduced.
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: 00:0c:29:e4:0a:4c
+      set-name: ens33
+  version: 2
