@@ -61,14 +61,14 @@ Also a short note that the address, gateway and MAC in the YAML need to be chang
 5. **The host-side fix for the NAT problem is not recorded.** The README is honest about it, but writing down the time of each host check (VMware NAT service, Virtual Network Editor) would make the dead end easier to follow.
 
 ## Evidence
-
+ 
 **Windows** (VM clock, UTC+6)
-- [win-00-my-machine.txt](../evidence/review-evidence/win-00-my-machine.txt) - the test ran on my machine: `DESKTOP-SGCK69I`, 192.168.245.130
-- [win-01-broken.txt](../evidence/review-evidence/win-01-broken.txt) - after the README's fault command, names do not resolve
-- [win-02-fixed.txt](../evidence/review-evidence/win-02-fixed.txt) - after the README's fix: DNS 192.168.245.2, ping and nslookup work
-- [win-03-history.txt](../evidence/review-evidence/win-03-history.txt) - every command I typed before the reboot
-- [win-04-after-reboot.txt](../evidence/review-evidence/win-04-after-reboot.txt) - rebooted at 13:26, after the fix, and it still works
-- [win-05-console.txt](../evidence/review-evidence/win-05-console.txt) - the full CMD window with timestamps
+- [win-00-my-machine.txt](../../evidence/review-evidence/win-00-my-machine.txt) - the test ran on my machine: `DESKTOP-SGCK69I`, 192.168.245.130
+- [win-01-broken.txt](../../evidence/review-evidence/win-01-broken.txt) - after the README's fault command, names do not resolve
+- [win-02-fixed.txt](../../evidence/review-evidence/win-02-fixed.txt) - after the README's fix: DNS 192.168.245.2, ping and nslookup work
+- [win-03-history.txt](../../evidence/review-evidence/win-03-history.txt) - every command I typed before the reboot
+- [win-04-after-reboot.txt](../../evidence/review-evidence/win-04-after-reboot.txt) - rebooted at 13:26, after the fix, and it still works
+- [win-05-console.txt](../../evidence/review-evidence/win-05-console.txt) - the full CMD window with timestamps
  
 **Linux** (VM clock, UTC)
 - [session.log](../evidence/review-evidence/session.log) - the full recorded session, before and after the reboot
@@ -78,4 +78,3 @@ Also a short note that the address, gateway and MAC in the YAML need to be chang
 - [linux-03-temporary-fix.txt](../evidence/review-evidence/linux-03-temporary-fix.txt) - the README's `ip route add` brings the internet back
 - [linux-04-fixed.txt](../evidence/review-evidence/linux-04-fixed.txt) - after restoring netplan: DHCP address and route, google.com works
 - [linux-05-after-reboot.txt](../evidence/review-evidence/linux-05-after-reboot.txt) - rebooted at 08:17, after the fix, and it still works
- 
