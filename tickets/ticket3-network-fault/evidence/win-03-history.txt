@@ -1,0 +1,9 @@
+ prompt $T$S$P$G
+ mkdir C:\repro-azat
+ hostname > C:\repro-azat\win-00-my-machine.txt & ipconfig >> C:\repro-azat\win-00-my-machine.txt & type C:\repro-azat\win-00-my-machine.txt
+ netsh interface ip set dns name="Ethernet0" static 192.168.100.250
+ ping google.com > C:\repro-azat\win-01-broken.txt 2>&1 & type C:\repro-azat\win-01-broken.txt
+ netsh interface ip set dns name="Ethernet0" dhcp
+ ipconfig /flushdns
+ ipconfig /all > C:\repro-azat\win-02-fixed.txt & ping google.com >> C:\repro-azat\win-02-fixed.txt 2>&1 & nslookup google.com >> C:\repro-azat\win-02-fixed.txt 2>&1 & type C:\repro-azat\win-02-fixed.txt
+ doskey /history > C:\repro-azat\win-03-history.txt
