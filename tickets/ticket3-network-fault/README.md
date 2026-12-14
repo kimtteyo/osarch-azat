@@ -227,7 +227,7 @@ Two of her suggestions I did **not** apply: saving all outputs with `tee` or `sc
  
 ## 4. Evidence
  
-Independent reproduction by another student: see [feedback-by-ayaulym.md](ticket3-network-fault/feedback-by-ayaulym.md).
+Independent reproduction by another student: see [feedback-by-ayaulym.md](feedback-by-ayaulym.md).
  
 Outputs were copied from the terminals as I worked. All files are in `evidence/`.
  
