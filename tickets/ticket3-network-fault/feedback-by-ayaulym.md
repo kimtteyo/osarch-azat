@@ -62,8 +62,6 @@ Also a short note that the address, gateway and MAC in the YAML need to be chang
 
 ## Evidence
 
-## Evidence
- 
 **Windows** (VM clock, UTC+6)
 - [win-00-my-machine.txt](../evidence/review-evidence/win-00-my-machine.txt) - the test ran on my machine: `DESKTOP-SGCK69I`, 192.168.245.130
 - [win-01-broken.txt](../evidence/review-evidence/win-01-broken.txt) - after the README's fault command, names do not resolve
