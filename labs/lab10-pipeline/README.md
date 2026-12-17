@@ -39,7 +39,16 @@ Check: 25 = 17 + 6 + 2.
 
 ## What I did
 
-Listed the input problems, ran the script from the home folder, checked both outputs.
+Listed the input problems (output in evidence/diagnosis.txt), then ran the script from the home folder.
+
+```powershell
+$s = Import-Csv .\input\staff.csv
+$s | Group-Object { $_.EmployeeId.Trim().ToUpper() } | Where-Object Count -gt 1
+$s | Group-Object Department -CaseSensitive
+$s | Where-Object Email -cmatch '[A-Z]'
+cd $HOME
+& 'C:\Users\User\osarch-azat\labs\lab10-pipeline\scripts\Get-FleetReport.ps1'
+```
 
 ## Result
 
@@ -54,3 +63,4 @@ output/fleet-clean.csv and output/fleet-report.html. Machines with no owner: ALM
 ## Evidence
 
 - [evidence/run.txt](evidence/run.txt) — the script runs from another folder and the row counts add up
+- [evidence/diagnosis.txt](evidence/diagnosis.txt) — the input problems, found without changing the file

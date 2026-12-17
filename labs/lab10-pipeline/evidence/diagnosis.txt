@@ -1,0 +1,37 @@
+--- duplicates
+E1007 x2
+E1015 x2
+--- department spellings
+'' : 1
+'FIN' : 2
+'Finance' : 3
+'finance ' : 1
+'HR' : 2
+'Human Resources' : 1
+'I.T.' : 1
+'Information Technology' : 1
+'it' : 1
+'IT' : 4
+'Logistics' : 3
+'Sales' : 4
+'sales ' : 1
+--- spaces around values
+E1006 Department='finance '
+E1011 Department='sales '
+E1015 FullName='zarina kenzhebekova '
+--- capitals in e-mail
+E1009 A.Tulegenova@INNOTECH.KZ
+--- empty fields
+EmployeeId empty:  Arman Dzhaksybekov
+Department empty: E1017 Leila Suleimenova
+Hostname empty: E1014 Bauyrzhan Tokayev
+--- dates not valid yyyy-MM-dd
+E1003 15.03.2020
+E1009 01.07.2021
+E1011 03/04/2023
+E1018 2023-02-30
+E1020 22.11.2019
+--- no machine report
+ Arman Dzhaksybekov ALM-SAL-04
+E1018 Olzhas Baimukhanov ALM-FIN-05
+E1019 Assel Nurpeisova ALM-HR-03
