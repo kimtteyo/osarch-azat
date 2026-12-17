@@ -1,0 +1,3 @@
+Rows in: 25 = OK 17 + flagged 6 + duplicates 2
+Written: C:\Users\User\osarch-azat\labs\lab10-pipeline\output\fleet-clean.csv
+Written: C:\Users\User\osarch-azat\labs\lab10-pipeline\output\fleet-report.html
