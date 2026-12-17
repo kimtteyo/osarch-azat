@@ -1,7 +1,7 @@
 # Lab 10 — The fleet report
 
-Pair: <names>
-Driver first half: <name>
+Pair: no
+Driver first half: Azat Zhansaya
 Machine: DESKTOP-95N90DT (Windows, PowerShell 7)
 Date: 17.12.2026
 
