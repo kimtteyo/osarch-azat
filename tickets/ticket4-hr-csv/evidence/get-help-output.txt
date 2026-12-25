@@ -1,0 +1,79 @@
+﻿
+ИМЯ
+    C:\Users\User\osarch-azat\tickets\ticket4-hr-csv\Build-StaffReport.
+    ps1
+    
+ОПИСАНИЕ
+    Cleans the HR staff export and builds a report by department.
+    
+    
+СИНТАКСИС
+    C:\Users\User\osarch-azat\tickets\ticket4-hr-csv\Build-StaffReport.
+    ps1 [-InputPath] <String> [-OutputDir] <String> [[-Delimiter] <Stri
+    ng>] [<CommonParameters>]
+    
+    
+ОПИСАНИЕ
+    Removes duplicates by email, normalises names, department names and
+     dates,
+    flags records that cannot be repaired. Flagged rows are kept, never
+     dropped.
+    
+
+ПАРАМЕТРЫ
+    -InputPath <String>
+        Path to the source CSV (UTF-8).
+        
+        Требуется?                   true
+        Позиция?                     1
+        Значение по умолчанию                
+        Принимать входные данные конвейера?false
+        Принимать подстановочные знаки?false
+        
+    -OutputDir <String>
+        Directory for staff-clean.csv and staff-report.html.
+        
+        Требуется?                   true
+        Позиция?                     2
+        Значение по умолчанию                
+        Принимать входные данные конвейера?false
+        Принимать подстановочные знаки?false
+        
+    -Delimiter <String>
+        Delimiter of the clean CSV. Default ';' so that Excel with Russ
+        ian or Kazakh
+        regional settings opens it in columns.
+        
+        Требуется?                   false
+        Позиция?                     3
+        Значение по умолчанию                ;
+        Принимать входные данные конвейера?false
+        Принимать подстановочные знаки?false
+        
+    <CommonParameters>
+        Этот командлет поддерживает общие параметры: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable и OutVariable. Дополнительные сведе
+    ния см. в статье 
+        about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=
+    113216). 
+    
+ВХОДНЫЕ ДАННЫЕ
+    
+ВЫХОДНЫЕ ДАННЫЕ
+    
+    -------------------------- ПРИМЕР 1 --------------------------
+    
+    PS C:\>.\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -Ou
+    tputDir .\output
+    
+    
+    
+    
+    
+    
+    
+ССЫЛКИ ПО ТЕМЕ
+
+
+
