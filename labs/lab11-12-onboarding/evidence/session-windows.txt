@@ -1,0 +1,160 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261225205748
+Username: DESKTOP-P17KP7A\zhansaya
+RunAs User: DESKTOP-P17KP7A\zhansaya
+Configuration Name: 
+Machine: DESKTOP-P17KP7A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 936
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\lab\lab11-12-onboarding\evidence\session-windows.txt
+
+
+PS C:\lab\lab11-12-onboarding> cd scripts
+Get-Help .\tool.ps1 -Examples
+.\tool.ps1
+
+NAME
+    C:\lab\lab11-12-onboarding\scripts\tool.ps1
+
+SYNOPSIS
+    Small admin tool: disk usage, logged on users, account check, onboarding.
+
+
+    -------------------------- EXAMPLE 1 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Disk
+
+    Shows disk usage.
+
+
+
+
+    -------------------------- EXAMPLE 2 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Check -UserName dabenova
+
+    Shows one account and its groups.
+
+
+
+
+    -------------------------- EXAMPLE 3 --------------------------
+
+    PS C:\>.\tool.ps1 -Action NewUser -UserName dabenova
+
+    Onboards a new employee (run as Administrator).
+
+
+
+
+
+1) Disk
+2) Users
+3) Check
+4) NewUser
+
+Friday, December 25, 2026 8:58:03 PM
+
+Name UsedGB FreeGB Root
+---- ------ ------ ----
+C        28   34.8 C:\ 
+D       7.7      0 D:\ 
+E         0      2 E:\
+
+
+PS C:\lab\lab11-12-onboarding\scripts> .\tool.ps1 -Action Disk
+.\tool.ps1 -Action Users
+.\tool.ps1 -Action Check -UserName $env:USERNAME
+.\tool.ps1 -Action Dsk; $LASTEXITCODE
+.\tool.ps1 -Action Check; $LASTEXITCODE
+.\tool.ps1 -Action Check -UserName 1x; $LASTEXITCODE
+.\tool.ps1 -Action Check -UserName dabenova
+
+Friday, December 25, 2026 8:58:19 PM
+
+Name UsedGB FreeGB Root
+---- ------ ------ ----
+C        28   34.8 C:\ 
+D       7.7      0 D:\ 
+E         0      2 E:\
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+>zhansaya              console             1  Active      none   12/25/2026 8:49 PM
+User name                    zhansaya
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            10/23/2026 11:39:36 AM
+Password expires             Never
+Password changeable          10/23/2026 11:39:36 AM
+Password required            No
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   12/25/2026 8:49:53 PM
+
+Logon hours allowed          All
+
+Local Group Memberships      *Administrators
+Global Group memberships     *None
+The command completed successfully.
+
+tool.ps1: 'Dsk' is not an entry. Use Disk, Users, Check or NewUser.
+2
+tool.ps1: give a user name, for example: tool.ps1 -Action Check -UserName dabenova
+2
+tool.ps1: user name must be 3-16 lowercase letters or digits, got '1x'
+2
+account 'dabenova' does not exist
+PS C:\lab\lab11-12-onboarding\scripts> .\tool.ps1 -Action NewUser -UserName dabenova
+account 'dabenova' created
+PS C:\lab\lab11-12-onboarding\scripts> .\tool.ps1 -Action Check -UserName dabenova
+.\tool.ps1 -Action NewUser -UserName dabenova
+Stop-Transcript
+User name                    dabenova
+Full Name
+Comment
+User's comment
+Country/region code          000 (System Default)
+Account active               Yes
+Account expires              Never
+
+Password last set            12/25/2026 8:59:28 PM
+Password expires             2/5/2027 8:59:28 PM
+Password changeable          12/25/2026 8:59:28 PM
+Password required            No
+User may change password     Yes
+
+Workstations allowed         All
+Logon script
+User profile
+Home directory
+Last logon                   Never
+
+Logon hours allowed          All
+
+Local Group Memberships      *staff                *Users
+Global Group memberships     *None
+The command completed successfully.
+
+tool.ps1: account 'dabenova' already exists - nothing changed
+**********************
+Windows PowerShell transcript end
+End time: 20261225205928
+**********************
