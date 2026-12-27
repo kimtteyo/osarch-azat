@@ -1,0 +1,16 @@
+PROVES: Zhansaya's Build-StaffReport.ps1 runs on a computer that is not the author's, run by another person.
+Run by: Ayaulym Amangeldi
+Computer: KOMPUTER
+Windows: Майкрософт Windows 11 Pro
+PowerShell: 5.1.22621.6133
+Culture: ru-RU
+Date: 2026-12-27 18:51
+
+Rows in:             47
+Duplicates removed:  5
+Flagged for HR:      4
+Rows out:            42
+Output:              C:\Users\Asus\Downloads\review-zhansaya\output
+exit code: 0
+staff-clean.csv
+staff-report.html
