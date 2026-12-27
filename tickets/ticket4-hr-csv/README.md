@@ -34,7 +34,7 @@ Azat Zhansaya
  
 1. Inspected the CSV and found three date formats, several spellings of the same departments, untidy names, repeated people, empty fields and a test record.
 2. Used [Build-StaffReport.ps1](Build-StaffReport.ps1), drafted with Claude (an AI assistant).
-3. Ran it in Windows PowerShell 5.1:
+3. Ran it in Windows PowerShell 5.1. To run it on another computer, put `Build-StaffReport.ps1` next to an `input` folder with `staff-raw.csv` inside:
  
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
@@ -66,8 +66,22 @@ Outputs: [staff-clean.csv](output/staff-clean.csv) and [staff-report.html](outpu
  
 - [get-help-output.txt](evidence/get-help-output.txt): `Get-Help` shows the description, parameters and example of the script.
 - [missing-file-error.txt](evidence/missing-file-error.txt): a wrong path gives a clear message and exit code 1.
-- [run-on-another-machine.txt](evidence/run-on-another-machine.txt): the script runs on my partner's computer.
+- [run-on-another-machine.txt](evidence/run-on-another-machine.txt): Ayaulym Amangeldi ran the script on her own laptop (Windows 11 Pro, PowerShell 5.1, Russian settings) and got the same numbers: 47 in, 5 duplicates, 4 flagged, 42 out, exit code 0.
+- [peer-review-zhansaya.md](evidence/peer-review-zhansaya.md): her full review.
+
+### Peer review by Ayaulym Amangeldi
+
+The script worked the first time on her laptop without changes. She also tried to break it and found these limits. They are not fixed in the current version:
+
+| What she found | What I would change |
+|---|---|
+| Two rows with one email but different salaries: both are kept and counted in the totals, but only the second is highlighted. | Flag both rows and count the person once. |
+| An input file with `;` stops with "Missing columns", although only the separator is different. | Add "check the separator" to the message. |
+| The report has no table with all departments together. | Add a summary at the top with the company salary total. |
+| The effect of test record 1042 on Finance (400,000) is explained only in this README. | Write it in the report too, because Aliya will probably read only that. |
  
 ## 5. What I would do differently
  
 I would move the list of department spellings out of the script into a separate CSV file. Now a new spelling sends people to "Unassigned" until somebody edits the code; with a separate file HR could add it themselves.
+
+After the peer review, I would first fix the rows with one email and different data, because there one person is counted twice in the totals.
